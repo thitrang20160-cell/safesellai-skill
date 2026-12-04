@@ -1,56 +1,66 @@
-# SafeSell AI｜跨境商品合规排查与店铺体检
+# SafeSellAI 跨境侵权自查 Agent Skills（专利 / 商标 / TRO / Listing / 店铺体检）
 
-准备上架一款商品，标题里的品牌词要不要改？供应商给的图片能不能用？外观相似的专利或 TRO 案件，应该先核对哪一个？
+面向 **亚马逊（Amazon）、TikTok Shop、Walmart、独立站** 卖家的开源 AI Agent 技能套装，直连 [SafeSellAI 远程 MCP 引擎](https://github.com/thitrang20160-cell/safesellai-mcp)（`https://safesellai.com/mcp`），覆盖 **2.28 亿+ 官方知识产权与涉诉数据底座**（1.73 亿+ 全球 107 国专利 · 2,216 万+ USCO 版权 · 883 万+ USPTO 商标 · 23,000+ 联邦 TRO 涉诉档案）。
 
-SafeSell AI 帮你从**商品链接、图片或 Excel** 开始排查。逐项查看命中词、相似图、案件线索和待复核的 SKU，再决定先改什么、查什么。适合 Walmart、Amazon 等平台的卖家、选品团队和店铺运营。
+*Open-source Agent Skills suite (`SKILL.md`) for Amazon, TikTok Shop, Walmart & DTC sellers — visual design patent screening & 1:1 drawing comparison, USCO image copyright checks, USPTO trademark & federal TRO litigation screening, pre-listing compliance rewrites, and store IP audits.*
 
-**[免费试用](https://safesellai.com/freeAI/)　·　[正式工作台](https://safesellai.com/app/)　·　[安装浏览器插件](https://safesellai.com/install)　·　[接入 AI 助手](https://safesellai.com/mcp-guide)**
+**[免费试用](https://safesellai.com/freeAI/) · [正式工作台](https://safesellai.com/app/) · [MCP 接入指南](https://safesellai.com/mcp-connect.html) · [安装浏览器插件](https://safesellai.com/install)**
 
-## 从你手头的商品开始
+---
 
-| 你手里有什么 | 可以怎么查 | 查完会看到什么 |
+## 包含的 5 套模块化技能（`v1.2.7`）
+
+| 技能展示名 | 目录路径 | 核心能力 |
 | --- | --- | --- |
-| 一个品牌词、一条标题或一批 Excel | 商标词快查、批量排查、黑白名单 | 哪个词命中、出现在什么字段、是否有关联 TRO |
-| Walmart Item ID、Amazon ASIN 或商品链接 | 单品 Listing 多维评分、批量链接排查 | 对应商品、风险明细、需要修改的字段，以及本次有哪些维度已查 |
-| 主图、图案或专利号 | 图片版权单张精查与批量检索、图形商标、外观专利图搜、指定专利比对 | 相似候选、参考图、权利方、专利号或相关案号 |
-| 品牌、案号或下单地址线索 | TRO 案件、律所地址黑名单与 F6 命中查询 | 可复核的案件或地址条目、匹配依据和来源 |
-| 一个已授权的店铺 | 全店侵权体检、绩效与店铺监控 | 问题 SKU、近期告警、历史结果和可用的报告导出 |
-| 一张选品清单 | 跟卖筛查、选品库、变体和 GTIN 核对 | 选品风险与待补字段，有权限时可继续做归档恢复和上架管理 |
+| **跨境侵权自查助手-SafeSellAI** | [`skills/safesellai-mcp-connect`](skills/safesellai-mcp-connect/SKILL.md) | 一站式入口：免 Key 免费初筛、OAuth/API Key 接入、500S 算力核验与全维度合规调度 |
+| **以图查外观专利与版权-SafeSellAI** | [`skills/safesellai-patent-copyright`](skills/safesellai-patent-copyright/SKILL.md) | 以图搜美欧日等全球外观专利 + 1:1 附图深度比对、发明 Claim 1 FTO 初筛与 USCO 图片版权排查 |
+| **商标与TRO侵权查询-SafeSellAI** | [`skills/safesellai-trademark-tro`](skills/safesellai-trademark-tro/SKILL.md) | 883 万+ USPTO 商标与 2.3 万+ TRO 涉诉案件排查、批量标题/品牌词扫描与白名单维护 |
+| **亚马逊Listing防侵权优化-SafeSellAI** | [`skills/safesellai-listing-review`](skills/safesellai-listing-review/SKILL.md) | Amazon/Walmart/TikTok 商品链接、ASIN 或文案上架前多维合规评分、高危词改写与复查闭环 |
+| **跨境店铺侵权体检与监控-SafeSellAI** | [`skills/safesellai-store-operations`](skills/safesellai-store-operations/SKILL.md) | 已绑定跨境店铺全店侵权体检、定期巡检、绩效风险预警监控与报表查询 |
 
-平台违禁品检查可以按销售平台做单品或批量排查。AI Listing 改写可以根据已核实的命中词草拟标题、五点和描述，便于修改后复查。各项费用及可用能力以当前账号和页面为准。 [查看商品排查手册](references/workbench.md) · [查看店铺和插件手册](references/store-plugin.md)
+> 根目录 [`SKILL.md`](SKILL.md) 保留完整总览入口，兼容单 Skill 加载客户端。
 
-## 三种上手方式
+---
 
-1. **用网页查。** 打开免费版，先用一个准备上架的品牌词试查，再用 Excel 批量核对。免费版还提供 TRO 律所地址查询和白名单设置。 [打开免费版](https://safesellai.com/freeAI/)
-2. **在商品页直接查。** 用电脑安装 Chrome 或 Edge 插件，打开受支持的商品页，查看页面风险标注或发起单品排查。授权账号可在支持的 Walmart 列表页做跟卖筛查。 [商店与官网下载指引](https://safesellai.com/install)
-3. **交给 AI 助手。** 在 SafeSell AI 里用「AI 小安」提交问题、图片或 Excel，获取排查与 Listing 修改建议。也可让 Codex、Claude Code 或 Cursor 通过 MCP 调用你账号有权使用的功能。匿名 MCP 可免 Key 试用文字排查。 [打开 AI 小安](https://safesellai.com/app/xiaoan.html) · [MCP 接入指南](https://safesellai.com/mcp-guide)
+## 快速安装与使用
 
-## 把工作交给 Codex
+### 1. 连接 SafeSellAI 远程 MCP（免安装）
 
-将整个 `safesellai` 文件夹放进项目的 `.agents/skills/`，或放进用户级 `~/.agents/skills/`。Windows 的 `~` 指当前用户目录。开启新会话后输入 `$safesellai`。 [Codex 技能目录说明](https://developers.openai.com/api/reference/cli)
+```bash
+# Claude Code
+claude mcp add --transport http safesellai https://safesellai.com/mcp
 
-想先体验匿名 MCP，可运行：
-
-```sh
+# Codex CLI
 codex mcp add safesellai --url https://safesellai.com/mcp
 ```
 
-可以直接发这样的任务：
+### 2. 安装 Agent Skills（Claude Code / Cursor / Codex / OpenClaw）
 
-> $safesellai 我准备上架这批 Walmart 商品。先按 SKU 核对标题商标词和 TRO，再告诉我哪些主图还要查版权或外观专利。请在结果中标出命中、未命中和未执行的维度。
+```bash
+# 克隆并拷贝所需技能目录到客户端 skills 目录（例如 ~/.agents/skills/ 或 ~/.claude/skills/）
+git clone https://github.com/thitrang20160-cell/safesellai-skill.git
+```
 
-> $safesellai 帮我查看已绑定的店铺。把影响上架的商品风险和近期绩效告警分别列出来，并附上需要复核的 SKU。
+在 **WorkBuddy**、**豆包**、**ClawHub / OpenClaw** 中搜索 `SafeSellAI` 或「跨境侵权自查」即可直接启用。
 
-## 手册与开发者资料
+### 3. 典型对话示例
+
+> 帮我用 SafeSellAI 检查这批准备上架亚马逊的标题和商品图：先查商标词和 TRO 风险，再对主图做外观专利 1:1 附图比对与图片版权核查，标出命中、未命中和待复核项。
+
+> 帮我检查这个亚马逊 Listing 的侵权与平台合规风险，定位高危词并给出一版合规改写后的标题和五点。
+
+---
+
+## 开发者参考手册
 
 | 手册 | 内容 |
 | --- | --- |
 | [网页商品排查](references/workbench.md) | 商标、Listing、批量链接、专利、版权、TRO、图形标和平台合规 |
-| [店铺体检与插件](references/store-plugin.md) | 绑定授权、报告与导出、店铺告警、选品归档、批量改价改库存及插件排错 |
-| [MCP 接入](references/mcp.md) | 匿名与带 Key 配置、工具发现、任务与文件调用、只读连通检查 |
-| [REST 与 AI 小安](references/api-xiaoan.md) | 公开 API、AI 小安、账号用量、店铺暂停申诉 |
+| [店铺体检与插件](references/store-plugin.md) | 绑定授权、报告与导出、店铺告警、选品归档、插件排错 |
+| [MCP 接入](references/mcp.md) | 匿名与带 Key 配置、工具发现、任务与文件调用 |
+| [REST 与 AI 小安](references/api-xiaoan.md) | 公开 API、AI 小安、账号用量、申诉服务 |
 | 开发者附件 | [MCP 工具参数](references/mcp-tools.json) · [REST OpenAPI](references/rest-openapi.json) · [MCP 连通脚本](scripts/mcp-smoke.py) |
 
-排查结果用于提供线索。对命中项、未查维度和资料缺口，结合原始权利记录、授权文件及目标平台规则复核。 [SafeSell AI 知识中心](https://safesellai.com/guides)
+> 检索结果用于提供可复核风险线索，不构成正式法律意见。
 
-由**泽远跨境AI团队**维护。文档与示例使用 [MIT 许可](LICENSE)。SafeSell AI 在线服务、插件和数据库按各自条款使用。
+由 **SafeSell AI（泽远跨境AI团队 · 中山万木生光人工智能科技有限公司）** 维护。文档与示例采用 [MIT 许可](LICENSE)。

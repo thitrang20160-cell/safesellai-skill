@@ -1,5 +1,7 @@
 ---
 name: safesellai
+version: "1.2.7"
+display_name: "跨境侵权自查助手-SafeSellAI"
 description: 使用 SafeSell AI 完成跨境卖家的上架前排查、Listing 评分、商标、TRO、专利、版权、平台合规、店铺体检与监控，并按账号权限使用浏览器插件、AI 小安、MCP 或 REST API。适用于需要选择排查入口、执行已授权操作、接入工具或解释结果的任务。
 ---
 
